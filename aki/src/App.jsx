@@ -1,4 +1,6 @@
 import React from "react";
+import moment from "moment-timezone";
+import "./App.css";
 
 function Debug() {
   return (
@@ -86,159 +88,44 @@ let twelve = new Date(1747238400 * 1000).toLocaleTimeString([], {
   minute: "2-digit",
 });
 
+let datetoph = moment().tz("Asia/Manila").format("MMM D, YYYY");
+let timetoph = moment().tz("Asia/Manila").format("h:mm A");
+
+let categories = [
+  { type: "Socials & Games", emoji: "📱" },
+  {type: "Obsession", emoji: "🔥"},
+  { type: "Likes", emoji: "💙" },
+{ type: "Dislikes", emoji: "💔" },]
+
 export default function App() {
   return (
-    <div className=" flex items-center  bg-light font-Montserrat overflow-hidden">
-      <div
-        className="min-h-screen w-full max-w-7xl
-        grid gap-3 p-3 
-        border-font border-2 
-        sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3
-        lg:mx-32 md:mx-16 sm:mx-8 m-4"
-      >
-        <div
-          id="header-profile"
-          className="lg:col-span-1 md:col-span-2 sm:col-span-1 
-        row-span-1 bg-bg rounded-3xl p-4"
-        >
-          <Header />
+    <div id="app" className=" flex items-center justify-center font-Montserrat overflow-hidden">
+      <div id="cont" className="border p-2 rounded-3xl flex flex-col">
+        <div id="top" className="text-white w-full flex justify-between items-center border-b-2 p-1">
+          <p>{datetoph}</p>
+          <p>{timetoph}</p>
         </div>
-        <div
-          id="socials"
-          className="md:col-span-2 row-span-1 
-          bg-bg rounded-3xl p-4"
-        >
-          <div className="flex h-full flex-col">
-            <h1 className="font-black lg:text-2xl">
-              ⊹ Socials & Connections ⊹
-            </h1>
-            <div className="grid md:grid-cols-2 w-full">
-              <Social img="./img/discord.png" alt="discord" name="@akihikooo" />
-              <Social
-                img="./img/instagram.png"
-                alt="instagram"
-                name="@akihikoooooooooo0"
-              />
+        <div id="main" className="flex pt-2 flex-col">
+          <div id="profile" className="flex">
+            <img src="./img/avatar.png" alt="" className="h-36 md:h-36"/>
+            <div className="flex flex-col justify-center text-center text-white font-Montserrat">
+              <p className="text-2xl md:text-4xl font-bold">Akihiko Tanaka</p>
+              <p className="text-sm tracking-widest">⋆⭒˚.⋆ 🌙 ⋆⭒˚.⋆</p>
+              <p className="text-xs md:text-md italic mt-1">
+                You can call me Aki, Akihiko, Akiera or Xeno!
+              </p>
+              <p className="text-xs md:text-md italic mt-1">
+                Any Pronouns - INTP - Legal Aged - Asian
+              </p>
             </div>
           </div>
-        </div>
-        <div
-          id="call"
-          className="col-span-1 row-span-auto bg-bg rounded-3xl p-4"
-        >
-          <h1 className="text-md font-black">Names to call me:</h1>
-          <div className="grid grid-cols-2 gap-1">
-            <p className="text-center">Akiera</p>
-            <p className="text-center">Aki</p>
-            <p className="text-center">Akihiko</p>
-            <p className="text-center">Kizen</p>
-            <p className="text-center">
-              Xeno <i>(Tze-noh)</i>
-            </p>
+          <div id="navigation" className="text-white flex justify-between items-center m-2 p-2 bg-white">
+            {categories.map((item) => (
+              <div key={item.type} className="text-xs md:text-md bg-black rounded-full p-1">
+                {item.emoji}
+              </div>
+            ))}
           </div>
-        </div>
-        <div
-          id="obsession"
-          className="col-span-1 row-span-auto bg-bg rounded-3xl p-4"
-        >
-          <h1 className="text-md font-black">Current Obsession:</h1>
-          <div className="">
-            <Obsession type="person" title="Mydei | Honkai Star Rail" />
-            <Obsession type="person" title="Dan Heng | Honkai Star Rail" />
-            <Obsession type="person" title="Caelus | Honkai Star Rail" />
-            <Obsession type="person" title="Brant | Wuthering Waves" />
-            <Obsession
-              type="person"
-              title="Casper the Grim Reaper | A Date with Death"
-            />
-          </div>
-        </div>
-        <div
-          id="bio"
-          className="col-span-1 row-span-auto bg-bg rounded-3xl p-4"
-        >
-          <div className="flex h-full flex-col">
-            <h1 className="font-black text-xl text-center">⊹ Bio ⊹</h1>
-            <p className="text-center">My 00:00 is your {twelve}</p>
-            <div className="grid grid-cols-1 gap-1">
-              <BioD bio="Birthdate" value="May 15" />
-              <BioD bio="Pronouns" value="He/Him, She/Her, They/Them" />
-              <BioD bio="Language" value="English, Filipino" />
-              <BioD bio="MBTI" value="INTP-F" />
-            </div>
-          </div>
-        </div>
-        <div id="games" className="col-span-1 row-span-2 bg-bg rounded-3xl p-4">
-          <h1 className="text-md font-black">Games I play:</h1>
-          <div className="grid grid-cols-1 gap-1">
-            <Games activity="active" title="Steam" id="Oikawaaa | 1179306644" />
-            <Games activity="inactive" title="Genshin Impact" id="" />
-            <Games activity="inactive" title="Roblox" id="kiiiiizenn" />
-            <Games
-              activity="inactive"
-              title="Honkai Star Rail"
-              id="839062833 (Asia)"
-            />
-            <Games
-              activity="active"
-              title="Mobile Legends: Bang Bang"
-              id="723128711 (10339)"
-            />
-            <Games activity="active" title="Minecraft" id="Ahnjiwon6091" />
-            <Games
-              activity="inactive"
-              title="Realm of the Mad God Exalt"
-              id="Akihikooooo"
-            />
-            <Games
-              activity="active"
-              title="Honor of Kings"
-              id="12750767056810516691"
-            />
-            <Games
-              activity="active"
-              title="Valorant (babambabam)"
-              id="aki昭彦#aki"
-            />
-          </div>
-        </div>
-        {/* <div id="projects" className="lg:col-span-1 sm:col-span-1 row-span-1 bg-bg rounded-3xl p-4 flex items-center">
-          <h1 className="text-md font-black text-center">⊹ Projects ⊹</h1>
-          <div className="grid grid-cols-1 gap-1">
-            <p className="text-center">Until the Last Sunset</p>
-          </div>
-          </div> */}
-        <div
-          id="utls"
-          className="col-span-1 row-span-1 bg-bg rounded-3xl p-4 flex items-center"
-        >
-          <a href="https://any.coop/A5ksiQdMuib9RBcG3gP6DuTYEYdAbiFRuugSKc8N8Awfgpkj/the-coldness-within">
-            <p className="text-center text-md font-black invert">
-              My hobby is to hurt me and everyone who reads this. <br />
-              [This is a link to my story, it's still a wip though.]
-            </p>
-          </a>
-        </div>
-        <div
-          id="annon"
-          className="col-span-1 row-span-1 bg-bg rounded-3xl p-4 flex items-center"
-        >
-          <a href="https://formcord.app/1486774755691462769/2C9BqgwYKV">Message of the press link.</a>
-          <a href="https://formcord.app/1486774755691462769/trARsqo2Pa">Annonymous Confessions</a>
-        </div>
-        <div
-          id="later"
-          className="lg:col-span-2 sm:col-span-1 row-span-1 bg-bg rounded-3xl p-4 flex items-center"
-        >
-          <img src="./img/sprite.jpeg" className="h-24" alt="sprite" />
-          <h1 className="text-md font-black text-center">
-            ⊹ Infos will be added later, I'm too lazy to develop ⊹
-          </h1>
-        </div>
-        <div className="md:col-span-2 sm:col-span-1 row-span-1 rounded-3xl p-4 flex items-center justify-center">
-          <h1 className="text-md font-black text-center">
-            ⊹ Created by Akihiko ⊹
-          </h1>
         </div>
       </div>
     </div>

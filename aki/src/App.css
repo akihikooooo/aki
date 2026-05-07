@@ -5,3 +5,23 @@
 .social-icons{
     filter: hue-rotate(90deg);
 }
+
+#app{
+    background: url(./assets/bg.jpg);
+    background-size: cover;
+    background-position: center;
+    height:100vh;
+    width: 100vw;
+}
+#cont{
+
+background: rgba(37, 36, 36, 0.2);
+backdrop-filter: blur(16px);
+/* Note: backdrop-filter has minimal browser support */
+border-radius: 25px;
+
+}
+
+/* This image was created with Picrew’s “どこかにいそうな人メーカー“!!  https://picrew.me/share?cd=7NjCeqXdrq #Picrew #どこかにいそうな人メーカー */
+/* Photo by <a href="https://unsplash.com/@jacekraniowski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Jacek Raniowski</a> on <a href="https://unsplash.com/photos/low-angle-photo-of-tall-trees-at-night-_H81hxhvjok?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+       */
